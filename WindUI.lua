@@ -3,11 +3,10 @@
     | | /| / (_)__  ___/ / / / /  _/
     | |/ |/ / / _ \/ _  / /_/ // /  
     |__/|__/_/_//_/\_,_/\____/___/
-    Author: Footagesus (Footages, .ftgs, oftgs)
-    Github: https://github.com/Footagesus/WindUI
     
-    modified by : ip69k
-    test custom windui
+    TESTING CUSTOM WINDUI
+    Author: Footagesus (Footages, .ftgs, oftgs)
+    Github: https://github.com/Footagesus/WindU
 ]]
 
 type ConfigType__DARKLUA_TYPE_a={
@@ -39585,6 +39584,7 @@ return a.load'A'.new(aA,aa.ScreenGui.Popups)
 end
 
 aa.Themes=a.load'B'(aa,as)
+aa.Themes.Dark=aa.Themes.Amber
 
 as.Themes=aa.Themes
 
