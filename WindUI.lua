@@ -36306,7 +36306,7 @@ function ar.Open(av)
 if ar.Expandable then
 ar.Opened=true
 ak(au,0.33,{
-Size=UDim2.new(1,0,0,ar.HeaderSize+(au.Content.AbsoluteSize.Y/ap)+15)
+Size=UDim2.new(1,0,0,ar.HeaderSize+(au.Content.AbsoluteSize.Y/ap)+20)
 },Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 
 ak(at.ImageLabel,0.1,{Rotation=180},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
@@ -38613,11 +38613,11 @@ end
 
 function aw.EnableAutoSave(H,J)
 J=J or{}
-local Id=J.Id or aw.Folder or aw.Title or"WindUIWindow"
-local Dir=aw.Folder or Id
-if not isfolder(Dir)then pcall(function()makefolder(Dir)end)end
-local GeoPath=Dir.."/"..Id.."_geo.json"
-local function findRoot()
+local e2=J.Id or aw.Folder or aw.Title or"WindUIWindow"
+local f2=aw.Folder or e2
+if not isfolder(f2)then pcall(function()makefolder(f2)end)end
+local gp2=f2.."/"..e2.."_geo.json"
+local function fr2()
 local cg=game:GetService("CoreGui")
 for _,k in ipairs(cg:GetChildren())do
 local l=k:FindFirstChild("WindUI")
@@ -38627,17 +38627,23 @@ if rw then return rw end
 end
 end
 end
-local root=findRoot()
-local tries=0
-while not root and tries<200 do task.wait()root=findRoot()tries=tries+1 end
-if not root then return end
-local b=root.Frame
-local sib=root:GetChildren()[2]
-local pnl=sib and sib:FindFirstChild("Frame")
-local function nuke(o)if o and o:IsA("Instance")then o:Destroy()end end
-nuke(b:FindFirstChild("Blur"))
-nuke(b:FindFirstChild("ImageLabel"))
-nuke(b:FindFirstChild("Main")and b.Main:FindFirstChild("TextButton"))
+local rt2=fr2()
+local tr2=0
+while not rt2 and tr2<200 do task.wait()rt2=fr2()tr2=tr2+1 end
+if not rt2 then return end
+local b=rt2.Frame
+local sb2=rt2:GetChildren()[2]
+local pn2=sb2 and sb2:FindFirstChild("Frame")
+local function nk2(o)if o and o:IsA("Instance")then o:Destroy()end end
+nk2(b:FindFirstChild("Blur"))
+nk2(b:FindFirstChild("ImageLabel"))
+nk2(b:FindFirstChild("Main")and b.Main:FindFirstChild("TextButton"))
+local tc2=b:FindFirstChild("Main")and b.Main:FindFirstChild("Topbar")and b.Main.Topbar:FindFirstChild("Center")
+if tc2 then
+tc2.Interactable=false
+local hd2=tc2:FindFirstChild("Holder")
+if hd2 then hd2.Interactable=false end
+end
 local bk=b:FindFirstChild("Frame")and b.Frame:FindFirstChild("Drag")and b.Frame.Drag:FindFirstChild("ImageLabel")
 if bk then
 bk.ImageTransparency=0
@@ -38651,69 +38657,69 @@ p.Size=UDim2.new(0,50,0,50)
 end
 local t=b:FindFirstChild("Background")and b.Background:FindFirstChild("ImageLabel")and b.Background.ImageLabel:FindFirstChild("Frame")
 if t then t.Size=UDim2.new(1,20,1,40)t.Position=UDim2.new(0.5,0,-1.31,0)end
-local dg=pnl and pnl:FindFirstChild("Drag")and pnl.Drag:FindFirstChild("ImageLabel")
+local dg=pn2 and pn2:FindFirstChild("Drag")and pn2.Drag:FindFirstChild("ImageLabel")
 if dg then
 dg.ImageTransparency=0
 dg:GetPropertyChangedSignal("ImageTransparency"):Connect(function()if dg.ImageTransparency~=0 then dg.ImageTransparency=0 end end)
 end
-if pnl and pnl.Visible then
-nuke(pnl:FindFirstChild("UIStroke"))
-nuke(pnl:FindFirstChild("UIPadding"))
-nuke(pnl:FindFirstChild("Frame"))
-local u=pnl:FindFirstChild("TextButton")
-if u then nuke(u:FindFirstChild("UIPadding"))nuke(u:FindFirstChild("TextLabel"))u.Size=UDim2.new(0.47,0,0,38)end
+if pn2 and pn2.Visible then
+nk2(pn2:FindFirstChild("UIStroke"))
+nk2(pn2:FindFirstChild("UIPadding"))
+nk2(pn2:FindFirstChild("Frame"))
+local u=pn2:FindFirstChild("TextButton")
+if u then nk2(u:FindFirstChild("UIPadding"))nk2(u:FindFirstChild("TextLabel"))u.Size=UDim2.new(0.47,0,0,38)end
 end
-local pScale=pnl and(pnl:FindFirstChild("UIScale")or Instance.new("UIScale",pnl))
+local ps2=pn2 and(pn2:FindFirstChild("UIScale")or Instance.new("UIScale",pn2))
 local U=game:GetService("UserInputService")
 local C=workspace.CurrentCamera
-local ScaleTable={M={0.69,0.891},Tb={0.92,1.111},L={1.111,1.213},P={1.27,1.462}}
-local touchOnly=U.TouchEnabled and not U.KeyboardEnabled
-local function detectDevice()
-local pointer=not(U.TouchEnabled and not U.KeyboardEnabled)
+local st2={M={0.69,0.891},Tb={0.92,1.111},L={1.111,1.213},P={1.27,1.462}}
+local to3=U.TouchEnabled and not U.KeyboardEnabled
+local function dd2()
+local pt2=not(U.TouchEnabled and not U.KeyboardEnabled)
 local w,h2=C.ViewportSize.X,C.ViewportSize.Y
-if pointer then return(h2<=900 or w<=1600)and"L"or"P"
+if pt2 then return(h2<=900 or w<=1600)and"L"or"P"
 else local mx,mn=math.max(w,h2),math.min(w,h2)return(mx/mn<1.55)and"Tb"or"M"end
 end
-local ds=ScaleTable[detectDevice()]or ScaleTable.M
+local ds=st2[dd2()]or st2.M
 local mg,mh=ds[1],ds[2]
-local function applyScale(g,h2)
+local function asc2(g,h2)
 if type(g)=="number"then pcall(function()aw:SetUIScale(g)end)end
-if pScale and type(h2)=="number"then pScale.Scale=h2 end
+if ps2 and type(h2)=="number"then ps2.Scale=h2 end
 end
-applyScale(mg,mh)
-local writeOk=pcall(function()
-local tf="test_write_"..Id
+asc2(mg,mh)
+local wk2=pcall(function()
+local tf="test_write_"..e2
 writefile(tf,"t")
 if readfile(tf)~="t"then error()end
 delfile(tf)
 end)
-local autoSaveOn=true
-local conns={}
-local function save()
-if not autoSaveOn or not writeOk then return end
+local as4=true
+local cs2={}
+local function sv2()
+if not as4 or not wk2 then return end
 local data={
 mp={b.Position.X.Scale,b.Position.X.Offset,b.Position.Y.Scale,b.Position.Y.Offset},
 ms={b.Size.X.Scale,b.Size.X.Offset,b.Size.Y.Scale,b.Size.Y.Offset},
-sp=pnl and{pnl.Position.X.Scale,pnl.Position.X.Offset,pnl.Position.Y.Scale,pnl.Position.Y.Offset}or{0,0,0,0},
-ss=pnl and{pnl.Size.X.Scale,pnl.Size.X.Offset,pnl.Size.Y.Scale,pnl.Size.Y.Offset}or{0,0,0,0},
+sp=pn2 and{pn2.Position.X.Scale,pn2.Position.X.Offset,pn2.Position.Y.Scale,pn2.Position.Y.Offset}or{0,0,0,0},
+ss=pn2 and{pn2.Size.X.Scale,pn2.Size.X.Offset,pn2.Size.Y.Scale,pn2.Size.Y.Offset}or{0,0,0,0},
 at=aw.CurrentTab,
 sec={},
 }
 if aw.SectionList then
 for i,sc in ipairs(aw.SectionList)do data.sec[i]=sc.Opened and true or false end
 end
-pcall(function()writefile(GeoPath,game:GetService("HttpService"):JSONEncode(data))end)
+pcall(function()writefile(gp2,game:GetService("HttpService"):JSONEncode(data))end)
 end
-local function load()
-if not writeOk or not isfile(GeoPath)then return end
-local ok,data=pcall(function()return game:GetService("HttpService"):JSONDecode(readfile(GeoPath))end)
+local function ld2()
+if not wk2 or not isfile(gp2)then return end
+local ok,data=pcall(function()return game:GetService("HttpService"):JSONDecode(readfile(gp2))end)
 if not ok or type(data)~="table"then return end
 pcall(function()
 b.Position=UDim2.new(data.mp[1],data.mp[2],data.mp[3],data.mp[4])
 b.Size=UDim2.new(data.ms[1],data.ms[2],data.ms[3],data.ms[4])
-if pnl then
-pnl.Position=UDim2.new(data.sp[1],data.sp[2],data.sp[3],data.sp[4])
-pnl.Size=UDim2.new(data.ss[1],data.ss[2],data.ss[3],data.ss[4])
+if pn2 then
+pn2.Position=UDim2.new(data.sp[1],data.sp[2],data.sp[3],data.sp[4])
+pn2.Size=UDim2.new(data.ss[1],data.ss[2],data.ss[3],data.ss[4])
 end
 end)
 if data.sec and aw.SectionList then
@@ -38723,39 +38729,39 @@ end
 end
 if type(data.at)=="number"then aw:SelectTab(data.at)end
 end
-local function bindTracking()
-for _,cn in ipairs(conns)do cn:Disconnect()end
-conns={}
-table.insert(conns,b:GetPropertyChangedSignal("Position"):Connect(save))
-table.insert(conns,b:GetPropertyChangedSignal("Size"):Connect(save))
-if pnl then
-table.insert(conns,pnl:GetPropertyChangedSignal("Position"):Connect(save))
-table.insert(conns,pnl:GetPropertyChangedSignal("Size"):Connect(save))
+local function bt2()
+for _,cn in ipairs(cs2)do cn:Disconnect()end
+cs2={}
+table.insert(cs2,b:GetPropertyChangedSignal("Position"):Connect(sv2))
+table.insert(cs2,b:GetPropertyChangedSignal("Size"):Connect(sv2))
+if pn2 then
+table.insert(cs2,pn2:GetPropertyChangedSignal("Position"):Connect(sv2))
+table.insert(cs2,pn2:GetPropertyChangedSignal("Size"):Connect(sv2))
 end
 end
-load()
-bindTracking()
-local lastTab=aw.CurrentTab
+ld2()
+bt2()
+local lt2=aw.CurrentTab
 game:GetService("RunService").Heartbeat:Connect(function()
-if aw.CurrentTab~=lastTab then lastTab=aw.CurrentTab save()end
+if aw.CurrentTab~=lt2 then lt2=aw.CurrentTab sv2()end
 end)
 if aw.SectionList then
 for _,sc in ipairs(aw.SectionList)do
 task.spawn(function()
 local last=sc.Opened
 while task.wait(0.5)do
-if sc.Opened~=last then last=sc.Opened save()end
+if sc.Opened~=last then last=sc.Opened sv2()end
 end
 end)
 end
 end
 C:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-local ds2=ScaleTable[detectDevice()]or ScaleTable.M
+local ds2=st2[dd2()]or st2.M
 mg,mh=ds2[1],ds2[2]
-applyScale(mg,mh)
+asc2(mg,mh)
 end)
-aw.AutoSaveDisable=function()autoSaveOn=false end
-aw.AutoSaveEnable=function()autoSaveOn=true save()end
+aw.AutoSaveDisable=function()as4=false end
+aw.AutoSaveEnable=function()as4=true sv2()end
 return aw
 end
 
