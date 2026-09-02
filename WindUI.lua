@@ -3,11 +3,11 @@
     | | /| / (_)__  ___/ / / / /  _/
     | |/ |/ / / _ \/ _  / /_/ // /  
     |__/|__/_/_//_/\_,_/\____/___/
-    
-    TESTING CUSTOM WINDUI
+    original version: v1.6.66  |  2026-07-29
+    modified version: v1.1 | 2026-09-2
     Author: Footagesus (Footages, .ftgs, oftgs)
-    Github: https://github.com/Footagesus/WindU
-]]
+    Github: https://github.com/Footagesus/WindUI
+--]]
 
 type ConfigType__DARKLUA_TYPE_a={
 Object:Instance,
@@ -38649,11 +38649,6 @@ local q=p:FindFirstChild("ImageLabel")
 if q then q.Visible=false end
 p.Size=UDim2.new(0,50,0,50)
 end
-local r=b:FindFirstChild("Main")and b.Main:FindFirstChild("Topbar")
-if r then
-local s=r:FindFirstChild("Center")
-if s then s.Interactable=false task.wait(0.1)s.Position=UDim2.new(0,372,0.5,0)end
-end
 local t=b:FindFirstChild("Background")and b.Background:FindFirstChild("ImageLabel")and b.Background.ImageLabel:FindFirstChild("Frame")
 if t then t.Size=UDim2.new(1,20,1,40)t.Position=UDim2.new(0.5,0,-1.31,0)end
 local dg=pnl and pnl:FindFirstChild("Drag")and pnl.Drag:FindFirstChild("ImageLabel")
@@ -38668,7 +38663,6 @@ nuke(pnl:FindFirstChild("Frame"))
 local u=pnl:FindFirstChild("TextButton")
 if u then nuke(u:FindFirstChild("UIPadding"))nuke(u:FindFirstChild("TextLabel"))u.Size=UDim2.new(0.47,0,0,38)end
 end
-local mScale=b:FindFirstChild("UIScale")or Instance.new("UIScale",b)
 local pScale=pnl and(pnl:FindFirstChild("UIScale")or Instance.new("UIScale",pnl))
 local U=game:GetService("UserInputService")
 local C=workspace.CurrentCamera
@@ -38683,7 +38677,7 @@ end
 local ds=ScaleTable[detectDevice()]or ScaleTable.M
 local mg,mh=ds[1],ds[2]
 local function applyScale(g,h2)
-if mScale and type(g)=="number"then mScale.Scale=g end
+if type(g)=="number"then pcall(function()aw:SetUIScale(g)end)end
 if pScale and type(h2)=="number"then pScale.Scale=h2 end
 end
 applyScale(mg,mh)
