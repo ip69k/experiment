@@ -36306,7 +36306,7 @@ function ar.Open(av)
 if ar.Expandable then
 ar.Opened=true
 ak(au,0.33,{
-Size=UDim2.new(1,0,0,ar.HeaderSize+(au.Content.AbsoluteSize.Y/ap)+9)
+Size=UDim2.new(1,0,0,ar.HeaderSize+(au.Content.AbsoluteSize.Y/ap)+15)
 },Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 
 ak(at.ImageLabel,0.1,{Rotation=180},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
