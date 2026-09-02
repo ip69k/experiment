@@ -4,7 +4,7 @@
     | |/ |/ / / _ \/ _  / /_/ // /  
     |__/|__/_/_//_/\_,_/\____/___/
     original version: v1.6.66  |  2026-07-29
-    modified version: v1.1 | 2026-09-2
+    modified version: v1.1  |  2026-09-2
     Author: Footagesus (Footages, .ftgs, oftgs)
     Github: https://github.com/Footagesus/WindUI
 --]]
@@ -36306,7 +36306,7 @@ function ar.Open(av)
 if ar.Expandable then
 ar.Opened=true
 ak(au,0.33,{
-Size=UDim2.new(1,0,0,ar.HeaderSize+(au.Content.AbsoluteSize.Y/ap))
+Size=UDim2.new(1,0,0,ar.HeaderSize+(au.Content.AbsoluteSize.Y/ap)+9)
 },Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 
 ak(at.ImageLabel,0.1,{Rotation=180},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
